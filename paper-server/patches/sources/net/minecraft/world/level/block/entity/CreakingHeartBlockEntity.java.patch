@@ -49,11 +49,11 @@
  
                  if (neighbourState.is(Blocks.RESIN_CLUMP) && !MultifaceBlock.hasFace(neighbourState, opposite)) {
 -                    level.setBlockAndUpdate(neightbourPos, neighbourState.setValue(MultifaceBlock.getFaceProperty(opposite), true));
-+                    // Paper start - Call EntityBlockFormEvent
-+                    if (!org.bukkit.craftbukkit.event.CraftEventFactory.handleBlockFormEvent(level, pos, neighbourState.setValue(MultifaceBlock.getFaceProperty(opposite), true), net.minecraft.world.level.block.Block.UPDATE_ALL, entity, true)) {
++                    // Paper start - Call ResinClumpSpreadEvent
++                    if (!org.bukkit.craftbukkit.event.CraftEventFactory.callResinClumpSpreadEvent(this, entity, this.worldPosition, neightbourPos, neighbourState.setValue(MultifaceBlock.getFaceProperty(opposite), true), net.minecraft.world.level.block.Block.UPDATE_ALL)) {
 +                        return BlockPos.TraversalNodeStatus.STOP;
 +                    }
-+                    // Paper end - Call EntityBlockFormEvent
++                    // Paper end - Call ResinClumpSpreadEvent
                      placedResin.setValue(neightbourPos);
                      return BlockPos.TraversalNodeStatus.STOP;
                  }
